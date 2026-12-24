@@ -1,0 +1,7 @@
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && subject.active) {
+        if (RegExp('^mtp-configfs@(none|mtp|rndis)[.]service$').test(action.lookup("unit")) === true) {
+            return polkit.Result.YES;
+        }
+    }
+});
